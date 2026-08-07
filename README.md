@@ -60,3 +60,7 @@ The RSVP form currently demonstrates the complete front-end interaction. Connect
 ## Browser autoplay behaviour
 
 Browsers require a user action before audio can play. Clicking the invitation poster provides that action, starts the intro MP4, and starts the looping MP3. The hero video is muted and begins from the start after the intro ends.
+
+## Intro reliability
+
+`IntroGate.jsx` keeps the intro video in the DOM before the opening click. This preserves the browser's user gesture for playback. A duration-aware safety timeout also advances to the hero if the remote video is unavailable, preventing the page from remaining scroll-locked.

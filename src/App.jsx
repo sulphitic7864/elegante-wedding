@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { EVENT, copy } from "./content";
 import IntroGate from "./components/IntroGate";
@@ -34,23 +34,6 @@ function SectionTitle({ eyebrow, title, light = false }) {
   );
 }
 
-function SectionArrow({ target, label, warm = false }) {
-  return (
-    <motion.button
-      type="button"
-      className={`section-arrow ${warm ? "on-warm" : ""}`}
-      onClick={() => document.querySelector(target)?.scrollIntoView({ behavior: "smooth" })}
-      whileHover={{ x: 2 }}
-      whileTap={{ scale: 0.92 }}
-      aria-label={label}
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </motion.button>
-  );
-}
-
 function Heart({ color }) {
   return (
     <svg viewBox="0 0 32 29" className="palette-heart" aria-hidden="true">
@@ -81,9 +64,15 @@ function App() {
   }, [language]);
 
   useEffect(() => {
-    document.body.style.overflow = entered ? "" : "hidden";
+    const html = document.documentElement;
+    const body = document.body;
+
+    html.classList.toggle("intro-scroll-lock", !entered);
+    body.classList.toggle("intro-scroll-lock", !entered);
+
     return () => {
-      document.body.style.overflow = "";
+      html.classList.remove("intro-scroll-lock");
+      body.classList.remove("intro-scroll-lock");
     };
   }, [entered]);
 
@@ -120,6 +109,11 @@ function App() {
     void startMusic();
   };
 
+  const handleIntroComplete = useCallback(() => {
+    setEntered(true);
+    window.requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0 }));
+  }, []);
+
   const toggleMusic = async () => {
     if (!audioRef.current) return;
     if (audioRef.current.paused) {
@@ -149,17 +143,17 @@ function App() {
         <LanguageToggle language={language} onChange={setLanguage} />
       </div>
 
-      {/* <AnimatePresence>
+      <AnimatePresence>
         {!entered && (
           <IntroGate
             key="intro"
             assets={EVENT.assets}
             label={t.open}
             onStart={handleIntroStart}
-            onComplete={() => setEntered(true)}
+            onComplete={handleIntroComplete}
           />
         )}
-      </AnimatePresence> */}
+      </AnimatePresence>
 
       <main className="invite-shell" aria-hidden={!entered}>
         <section id="hero" className="hero-section">
@@ -169,46 +163,39 @@ function App() {
             src={EVENT.assets.heroVideo}
             muted
             loop
+            autoPlay
             playsInline
             preload="auto"
+            onCanPlay={(event) => {
+              if (entered) event.currentTarget.play().catch(() => {});
+            }}
           />
           <div className="hero-overlay" />
           <div className="hero-content">
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={entered ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.75, delay: 0.1 }}
-              className="hero-subline"
-            >
-              {t.heroSubline}
-            </motion.p>
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={entered ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="hero-title"
-            >
-              <span>{EVENT.firstName}</span>
-              <span className="hero-ampersand">&</span>
-              <span>{EVENT.secondName}</span>
-            </motion.h1>
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={entered ? { opacity: 1 } : {}}
-              transition={{ duration: 0.8, delay: 0.62 }}
-              className="hero-date-block"
+              key={language}
+              initial={{ opacity: 0, y: 22 }}
+              animate={entered ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="hero-copy"
             >
-              <p>{EVENT.shortDate[language]}</p>
-              <a href="#welcome">{t.openInvitation}</a>
+              <h1 className="hero-title">
+                <span>{EVENT.heroFirstName}</span>
+                <span className="hero-ampersand">&</span>
+                <span>{EVENT.heroSecondName}</span>
+              </h1>
+              <div className="hero-date-block">
+                <p>{EVENT.shortDate[language]}</p>
+                <a href="#welcome">{t.openInvitation}</a>
+              </div>
             </motion.div>
           </div>
-          <SectionArrow target="#welcome" label={t.nextSection} />
         </section>
 
         <section id="welcome" className="paper-section welcome section-pad">
           <Reveal>
             <img src={EVENT.assets.locket} alt="" className="locket-illustration" />
-            <p className="save-date">{t.saveDate}</p>
+            <p className="save-date"><span>{t.saveDate}</span></p>
             <p className="date-display">{EVENT.displayDate[language]}</p>
             <span className="gold-rule" />
           </Reveal>
@@ -243,7 +230,6 @@ function App() {
               ))}
             </div>
           </Reveal>
-          <SectionArrow target="#venue" label={t.nextSection} />
         </section>
 
         <section id="venue" className="warm-section section-pad venue-section">
@@ -267,7 +253,6 @@ function App() {
             <h3>{t.directions}</h3>
             <p>{t.directionsText}</p>
           </Reveal>
-          <SectionArrow target="#photos" label={t.nextSection} warm />
         </section>
 
         <section id="photos" className="paper-section section-pad photo-section">
@@ -280,7 +265,6 @@ function App() {
               {t.uploadPhotos}
             </a>
           </Reveal>
-          <SectionArrow target="#dress-code" label={t.nextSection} />
         </section>
 
         <section id="dress-code" className="dress-section">
@@ -302,7 +286,6 @@ function App() {
             </div>
             <p className="palette-copy">{t.paletteText}</p>
           </Reveal>
-          <SectionArrow target="#rsvp" label={t.nextSection} />
         </section>
 
         <section id="rsvp" className="warm-section section-pad rsvp-section">
@@ -358,7 +341,6 @@ function App() {
               )}
             </AnimatePresence>
           </Reveal>
-          <SectionArrow target="#footer" label={t.nextSection} warm />
         </section>
 
         <footer id="footer" className="paper-section footer-section section-pad">

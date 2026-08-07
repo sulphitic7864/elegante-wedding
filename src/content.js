@@ -3,8 +3,8 @@ export const EVENT = {
     ru: "Жаныш & Сайкал",
     kg: "Жаныш & Сайкал",
   },
-  firstName: "Жаныш",
-  secondName: "Сайкал",
+  heroFirstName: "Zhanysh",
+  heroSecondName: "Saikal",
   dateISO: "2026-09-09T17:00:00+06:00",
   displayDate: {
     ru: "09 · 09 · 26 · 17:00",

@@ -15,6 +15,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
   background: #ece9e3;
 }
 
@@ -22,7 +23,16 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: #ece9e3;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.intro-scroll-lock,
+body.intro-scroll-lock {
+  overflow: hidden !important;
+  overscroll-behavior: none;
 }
 
 button,
@@ -53,9 +63,9 @@ video {
 
 .invite-shell {
   position: relative;
-  width: min(100%, 430px);
+  width: min(100%, 480px);
   margin-inline: auto;
-  overflow: hidden;
+  overflow-x: hidden;
   background: #f8f3eb;
   box-shadow: 0 0 58px rgba(57, 43, 32, 0.13);
 }
@@ -67,13 +77,15 @@ video {
   display: grid;
   place-items: center;
   overflow: hidden;
+  padding: 0;
   background: #ece9e3;
 }
 
 .intro-frame {
   position: relative;
-  width: min(430px, 100vw);
+  width: min(480px, 100vw);
   height: 100svh;
+  max-height: 100svh;
   overflow: hidden;
   background: #f3eee6;
   box-shadow: 0 0 60px rgba(53, 42, 34, 0.17);
@@ -82,6 +94,7 @@ video {
 .intro-poster-button {
   position: absolute;
   inset: 0;
+  z-index: 2;
   width: 100%;
   height: 100%;
   margin: 0;
@@ -97,6 +110,34 @@ video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.intro-video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #f4efe7;
+}
+
+.intro-loader {
+  position: absolute;
+  z-index: 3;
+  bottom: 8%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border: 1px solid rgba(151, 113, 70, 0.25);
+  border-top-color: rgba(151, 113, 70, 0.9);
+  border-radius: 999px;
+  animation: intro-spin 0.75s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes intro-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .intro-open-label {
@@ -124,7 +165,7 @@ video {
   position: fixed;
   z-index: 130;
   top: 18px;
-  right: max(14px, calc((100vw - 430px) / 2 + 14px));
+  right: max(14px, calc((100vw - 480px) / 2 + 14px));
 }
 
 .language-toggle {
@@ -177,7 +218,7 @@ video {
 .music-toggle {
   position: fixed;
   z-index: 125;
-  right: max(16px, calc((100vw - 430px) / 2 + 16px));
+  right: max(16px, calc((100vw - 480px) / 2 + 16px));
   bottom: max(18px, env(safe-area-inset-bottom));
   display: grid;
   width: 48px;
@@ -199,7 +240,8 @@ video {
 
 .hero-section {
   position: relative;
-  min-height: 100svh;
+  height: min(100svh, 764px);
+  min-height: 600px;
   overflow: hidden;
   background: #49392e;
   color: #fff;
@@ -225,20 +267,16 @@ video {
   position: relative;
   z-index: 2;
   display: flex;
-  min-height: 100svh;
+  height: 100%;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  padding: 110px 34px 66px;
+  justify-content: center;
+  padding: 185px 34px 72px;
   text-align: center;
 }
 
-.hero-subline {
-  margin: 0 0 17px;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
+.hero-copy {
+  transform: translateY(42px);
 }
 
 .hero-title {
@@ -247,11 +285,11 @@ video {
   margin: 0;
   flex-direction: column;
   color: #fff;
-  font-size: clamp(48px, 14vw, 62px);
+  font-size: clamp(43px, 12vw, 54px);
   font-weight: 500;
   letter-spacing: -0.045em;
-  line-height: 0.82;
-  text-shadow: 0 8px 30px rgba(25, 16, 10, 0.28);
+  line-height: 0.86;
+  text-shadow: 0 8px 30px rgba(25, 16, 10, 0.3);
 }
 
 .hero-ampersand {
@@ -262,22 +300,23 @@ video {
 }
 
 .hero-date-block {
-  margin-top: 27px;
+  margin-top: 26px;
 }
 
 .hero-date-block p {
   margin: 0;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.3em;
 }
 
 .hero-date-block a {
   display: inline-block;
-  margin-top: 17px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 9px;
-  letter-spacing: 0.34em;
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.35em;
   text-decoration: none;
   text-transform: uppercase;
 }
@@ -307,7 +346,7 @@ video {
 .welcome h2 {
   margin: 0;
   color: #4f3c30;
-  font-size: 40px;
+  font-size: 42px;
   font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.02;
@@ -370,12 +409,15 @@ video {
 }
 
 .save-date {
-  margin: 0;
-  color: #5d493b;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.31em;
+  margin-top: 10px;
+  color: #4e3c30;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .25em;
   text-transform: uppercase;
+}
+.save-date span {
+  border-top: #49392e 1px solid;
 }
 
 .date-display {
@@ -402,7 +444,7 @@ video {
   max-width: 338px;
   margin: 25px auto 0;
   color: #59473b;
-  font-size: 19px;
+  font-size: 20px;
   font-style: italic;
   font-weight: 500;
   line-height: 1.58;
@@ -422,8 +464,9 @@ video {
 }
 
 .parents-label {
-  color: #a17d55;
-  font-size: 9px;
+  padding-top: 20px;
+  color: #4e3c30;
+  font-size: 13px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
 }
@@ -439,8 +482,9 @@ video {
 }
 
 .parent-role {
-  color: #8f735b;
-  font-size: 11px;
+  color: #4e3c30;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .parent-names {
@@ -879,6 +923,29 @@ video {
   color: #735e4e;
   font-size: 14px;
   font-style: italic;
+}
+
+
+@media (max-height: 585px) {
+  .intro-frame {
+    width: min(480px, calc(100svh * 0.73463));
+    height: 100svh;
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-height: 680px) {
+  .hero-section {
+    min-height: 100svh;
+  }
+
+  .hero-content {
+    padding-top: 130px;
+  }
+
+  .hero-copy {
+    transform: translateY(24px);
+  }
 }
 
 @media (max-width: 359px) {
