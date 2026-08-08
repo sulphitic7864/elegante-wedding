@@ -6,10 +6,19 @@ import LanguageToggle from "./components/LanguageToggle";
 import MusicToggle from "./components/MusicToggle";
 import Reveal from "./components/Reveal";
 
-const palette = ["#f3dfbb", "#dfb889", "#aeb5a4", "#626a3f", "#9b826e", "#6d4d38", "#201713"];
+const palette = [
+  "#f3dfbb",
+  "#dfb889",
+  "#aeb5a4",
+  "#626a3f",
+  "#9b826e",
+  "#6d4d38",
+  "#201713",
+];
 
 function useCountdown(targetDate) {
-  const calculate = () => Math.max(0, new Date(targetDate).getTime() - Date.now());
+  const calculate = () =>
+    Math.max(0, new Date(targetDate).getTime() - Date.now());
   const [distance, setDistance] = useState(calculate);
 
   useEffect(() => {
@@ -37,7 +46,10 @@ function SectionTitle({ eyebrow, title, light = false }) {
 function Heart({ color }) {
   return (
     <svg viewBox="0 0 32 29" className="palette-heart" aria-hidden="true">
-      <path d="M16 28S1.5 19.7 1.5 9.5A8 8 0 0 1 16 4.8 8 8 0 0 1 30.5 9.5C30.5 19.7 16 28 16 28Z" fill={color} />
+      <path
+        d="M16 28S1.5 19.7 1.5 9.5A8 8 0 0 1 16 4.8 8 8 0 0 1 30.5 9.5C30.5 19.7 16 28 16 28Z"
+        fill={color}
+      />
     </svg>
   );
 }
@@ -90,7 +102,7 @@ function App() {
       [String(countdown.minutes).padStart(2, "0"), t.minutes],
       [String(countdown.seconds).padStart(2, "0"), t.seconds],
     ],
-    [countdown, t]
+    [countdown, t],
   );
 
   const startMusic = async () => {
@@ -176,9 +188,21 @@ function App() {
               key={language}
               initial={{ opacity: 0, y: 22 }}
               animate={entered ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                duration: 1,
+                delay: 0.18,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="hero-copy"
             >
+              <p class="hero-eyebrow">
+                {/* <span class="lang-ru">
+                      We are getting married
+                </span> */}
+                <span class="lang-ky" lang="ky">
+                      {EVENT.heroEyebrow[language]}
+                </span>
+              </p>
               <h1 className="hero-title">
                 <span>{EVENT.heroFirstName}</span>
                 <span className="hero-ampersand">&</span>
@@ -194,8 +218,14 @@ function App() {
 
         <section id="welcome" className="paper-section welcome section-pad">
           <Reveal>
-            <img src={EVENT.assets.locket} alt="" className="locket-illustration" />
-            <p className="save-date"><span>{t.saveDate}</span></p>
+            <img
+              src={EVENT.assets.locket}
+              alt=""
+              className="locket-illustration"
+            />
+            <p className="save-date">
+              <span>{t.saveDate}</span>
+            </p>
             <p className="date-display">{EVENT.displayDate[language]}</p>
             <span className="gold-rule" />
           </Reveal>
@@ -220,7 +250,10 @@ function App() {
           </Reveal>
 
           <Reveal id="countdown" className="countdown-block" delay={0.16}>
-            <SectionTitle eyebrow={EVENT.monthYear[language]} title={t.beforeWedding} />
+            <SectionTitle
+              eyebrow={EVENT.monthYear[language]}
+              title={t.beforeWedding}
+            />
             <div className="countdown-grid">
               {dateParts.map(([value, label]) => (
                 <div key={label} className="countdown-item">
@@ -238,29 +271,56 @@ function App() {
           </Reveal>
 
           <Reveal className="venue-card" delay={0.08}>
-            <img src={EVENT.assets.venueDrawing} alt="" className="venue-drawing" />
+            <img
+              src={EVENT.assets.venueDrawing}
+              alt=""
+              className="venue-drawing"
+            />
             <p className="venue-intro">{t.venueIntro}</p>
             <h3>{EVENT.venueName[language]}</h3>
-            <p className="venue-date">{EVENT.monthYear[language]} · {EVENT.time}</p>
+            <p className="venue-date">
+              {EVENT.monthYear[language]} · {EVENT.time}
+            </p>
             <p className="venue-address">{EVENT.venueAddress[language]}</p>
-            <a href={EVENT.mapUrl} target="_blank" rel="noreferrer" className="text-link">
+            <a
+              href={EVENT.mapUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="text-link"
+            >
               {t.openMap}
             </a>
           </Reveal>
 
           <Reveal className="venue-card directions-card" delay={0.14}>
-            <img src={EVENT.assets.cupid} alt="" className="cupid-illustration" />
+            <img
+              src={EVENT.assets.cupid}
+              alt=""
+              className="cupid-illustration"
+            />
             <h3>{t.directions}</h3>
             <p>{t.directionsText}</p>
           </Reveal>
         </section>
 
-        <section id="photos" className="paper-section section-pad photo-section">
+        <section
+          id="photos"
+          className="paper-section section-pad photo-section"
+        >
           <Reveal>
-            <img src={EVENT.assets.champagne} alt="" className="champagne-illustration" />
+            <img
+              src={EVENT.assets.champagne}
+              alt=""
+              className="champagne-illustration"
+            />
             <SectionTitle eyebrow={t.photosEyebrow} title={t.sharePhotos} />
             <p className="section-copy">{t.sharePhotosText}</p>
-            <a href={EVENT.telegramUrl} target="_blank" rel="noreferrer" className="primary-button">
+            <a
+              href={EVENT.telegramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="primary-button"
+            >
               <span aria-hidden="true">↗</span>
               {t.uploadPhotos}
             </a>
@@ -282,7 +342,9 @@ function App() {
               <p>{t.menText}</p>
             </div>
             <div className="heart-palette" aria-label={t.dressCodeSubtitle}>
-              {palette.map((color) => <Heart key={color} color={color} />)}
+              {palette.map((color) => (
+                <Heart key={color} color={color} />
+              ))}
             </div>
             <p className="palette-copy">{t.paletteText}</p>
           </Reveal>
@@ -307,10 +369,20 @@ function App() {
                   <p>{t.submittedText}</p>
                 </motion.div>
               ) : (
-                <motion.form key="form" onSubmit={handleSubmit} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                <motion.form
+                  key="form"
+                  onSubmit={handleSubmit}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                >
                   <label className="field-group">
                     <span className="field-label">{t.fullName}</span>
-                    <input name="fullName" type="text" placeholder={t.fullNamePlaceholder} className="field-input" />
+                    <input
+                      name="fullName"
+                      type="text"
+                      placeholder={t.fullNamePlaceholder}
+                      className="field-input"
+                    />
                   </label>
 
                   <fieldset className="field-group">
@@ -328,24 +400,49 @@ function App() {
                   <div className="field-group">
                     <span className="field-label">{t.guests}</span>
                     <div className="guest-counter">
-                      <button type="button" onClick={() => setGuestCount((value) => Math.max(1, value - 1))} aria-label="Decrease guests">−</button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setGuestCount((value) => Math.max(1, value - 1))
+                        }
+                        aria-label="Decrease guests"
+                      >
+                        −
+                      </button>
                       <output>{guestCount}</output>
-                      <button type="button" onClick={() => setGuestCount((value) => Math.min(10, value + 1))} aria-label="Increase guests">+</button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setGuestCount((value) => Math.min(10, value + 1))
+                        }
+                        aria-label="Increase guests"
+                      >
+                        +
+                      </button>
                     </div>
                     <input type="hidden" name="guests" value={guestCount} />
                   </div>
 
                   {formError && <p className="form-error">{formError}</p>}
-                  <button type="submit" className="submit-button">{t.send}</button>
+                  <button type="submit" className="submit-button">
+                    {t.send}
+                  </button>
                 </motion.form>
               )}
             </AnimatePresence>
           </Reveal>
         </section>
 
-        <footer id="footer" className="paper-section footer-section section-pad">
+        <footer
+          id="footer"
+          className="paper-section footer-section section-pad"
+        >
           <Reveal>
-            <img src={EVENT.assets.rings} alt="" className="rings-illustration" />
+            <img
+              src={EVENT.assets.rings}
+              alt=""
+              className="rings-illustration"
+            />
             <p className="footer-eyebrow">{t.seeYou}</p>
             <h2>{EVENT.couple[language]}</h2>
             <p className="footer-date">{EVENT.monthYear[language]}</p>

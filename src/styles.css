@@ -40,15 +40,18 @@ input,
 textarea,
 select {
   font: inherit;
+  cursor: pointer;
 }
 
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
 }
 
 button {
   color: inherit;
+  cursor: pointer;
 }
 
 img,
@@ -111,6 +114,27 @@ video {
   height: 100%;
   object-fit: cover;
 }
+.intro-poster-button:hover {
+  transform: scale(1.02);
+  filter: brightness(0.92);
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.45);
+}
+
+/* .intro-poster-button:active {
+  transform: scale(0.98);
+}
+.intro-poster-button img,
+.intro-poster-button video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.intro-poster-button:hover img,
+.intro-poster-button:hover video {
+  transform: scale(1.06);
+} */
 
 .intro-video {
   position: absolute;
@@ -152,7 +176,7 @@ video {
   padding: 15px 24px 14px;
   color: #765b49;
   box-shadow: 0 12px 30px rgba(79, 53, 33, 0.09);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.29em;
   line-height: 1;
@@ -238,6 +262,15 @@ video {
   height: 19px;
 }
 
+.hero-eyebrow {
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin: 0 0 auto;
+  padding-top: 3vh;
+  font-size: 16px;
+  font-weight: 600;
+}
+
 .hero-section {
   position: relative;
   height: min(100svh, 764px);
@@ -260,7 +293,12 @@ video {
 }
 
 .hero-overlay {
-  background: linear-gradient(to bottom, rgba(38, 26, 18, 0.04), rgba(38, 26, 18, 0.13) 48%, rgba(35, 23, 16, 0.68));
+  background: linear-gradient(
+    to bottom,
+    rgba(38, 26, 18, 0.04),
+    rgba(38, 26, 18, 0.13) 48%,
+    rgba(35, 23, 16, 0.68)
+  );
 }
 
 .hero-content {
@@ -282,7 +320,7 @@ video {
 .hero-title {
   display: flex;
   max-width: 350px;
-  margin: 0;
+  margin-top: 80px;
   flex-direction: column;
   color: #fff;
   font-size: clamp(43px, 12vw, 54px);
@@ -305,7 +343,7 @@ video {
 
 .hero-date-block p {
   margin: 0;
-  font-size: 12px;
+  font-size: 22px;
   font-weight: 500;
   letter-spacing: 0.3em;
 }
@@ -314,7 +352,7 @@ video {
   display: inline-block;
   margin-top: 16px;
   color: rgba(255, 255, 255, 0.82);
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.35em;
   text-decoration: none;
@@ -344,9 +382,10 @@ video {
 
 .section-title h2,
 .welcome h2 {
-  margin: 0;
+  /* margin: 0; */
+  margin-top: 20px;
   color: #4f3c30;
-  font-size: 42px;
+  font-size: 50px;
   font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.02;
@@ -357,10 +396,10 @@ video {
 }
 
 .section-eyebrow {
-  margin: 0 0 8px;
-  color: #a47b48;
-  font-size: 9px;
-  font-weight: 500;
+  /* margin: 0 0 8px; */
+  color: #4e3c30;
+  font-size: 14px;
+  font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
 }
@@ -413,7 +452,7 @@ video {
   color: #4e3c30;
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: .25em;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
 }
 .save-date span {
@@ -466,8 +505,10 @@ video {
 .parents-label {
   padding-top: 20px;
   color: #4e3c30;
+  font-weight: 500;
   font-size: 13px;
-  letter-spacing: 0.28em;
+  /* letter-spacing: 0.28em; */
+  letter-spacing: 0.25em;
   text-transform: uppercase;
 }
 
@@ -483,15 +524,15 @@ video {
 
 .parent-role {
   color: #4e3c30;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
 }
 
 .parent-names {
-  margin-top: 7px;
+  margin-top: 5px;
   color: #544034;
-  font-size: 17px;
-  font-weight: 500;
+  font-size: 22px;
+  font-weight: 600;
 }
 
 .countdown-block {
@@ -500,7 +541,7 @@ video {
 
 .countdown-grid {
   display: grid;
-  margin-top: 33px;
+  margin-top: 50px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
@@ -526,17 +567,18 @@ video {
 
 .countdown-number {
   color: #4e3a2e;
-  font-size: 28px;
+  font-size: 37px;
   font-weight: 500;
   line-height: 1;
 }
 
 .countdown-label {
   margin-top: 7px;
-  color: #9a7c5c;
-  font-size: 8px;
+  color: #4e3c30;
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  font-weight: 500;
 }
 
 .venue-section {
@@ -546,7 +588,7 @@ video {
 
 .venue-card {
   margin-top: 30px;
-  border-radius: 7px;
+  border-radius: 20px;
   background: #fffaf2;
   padding: 27px 24px 28px;
   box-shadow: 0 13px 32px rgba(91, 61, 30, 0.13);
@@ -563,7 +605,7 @@ video {
 .venue-card h3 {
   margin: 8px 0 0;
   color: #554034;
-  font-size: 25px;
+  font-size: 31px;
   font-weight: 500;
   line-height: 1.08;
 }
@@ -582,29 +624,32 @@ video {
 }
 
 .venue-date {
-  margin-top: 13px;
-  color: #695346;
-  font-size: 13px;
+  margin-top: 10px;
+  color: #4e3c30;
+  font-size: 16px;
 }
 
 .venue-address {
   margin-top: 7px;
   color: #806b59;
-  font-size: 13px;
+  font-size: 18px;
 }
 
 .text-link {
   display: inline-block;
   margin-top: 18px;
-  color: #ac7e42;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-underline-offset: 3px;
+  color: #9a7041;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  border-bottom: 1px solid #c8a66d88;
+  margin-top: 24px;
+  padding-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .directions-card {
-  margin-top: 24px;
+  margin-top: 50px;
   padding-top: 22px;
 }
 
@@ -618,9 +663,10 @@ video {
 .directions-card p {
   max-width: 300px;
   margin: 15px auto 0;
-  color: #715d4d;
-  font-size: 14px;
-  line-height: 1.55;
+  color: #4e3c30;
+
+  font-size: 15px;
+  line-height: 1.78;
 }
 
 .photo-section {
@@ -630,8 +676,8 @@ video {
 }
 
 .champagne-illustration {
-  width: 56px;
-  height: 77px;
+  width: 90px;
+  height: 140px;
   margin: 0 auto 10px;
   object-fit: contain;
 }
@@ -639,26 +685,29 @@ video {
 .section-copy {
   max-width: 340px;
   margin: 23px auto 0;
-  color: #685548;
-  font-size: 16px;
-  line-height: 1.55;
+  color: #4e3c30;
+  font-size: 19px;
+  line-height: 1.45;
+  font-weight: 500;
 }
 
 .primary-button {
   display: flex;
   width: 100%;
-  min-height: 44px;
+  min-height: 55px;
   margin-top: 27px;
   align-items: center;
   justify-content: center;
   gap: 9px;
   background: #686642;
   color: #fff;
-  font-size: 9px;
-  letter-spacing: 0.2em;
   text-decoration: none;
   text-transform: uppercase;
   box-shadow: 0 11px 24px rgba(69, 67, 42, 0.16);
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
 }
 
 .dress-section {
@@ -674,7 +723,11 @@ video {
 .dress-backdrop {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(255, 252, 247, 0.56), rgba(236, 222, 202, 0.28));
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 252, 247, 0.56),
+    rgba(236, 222, 202, 0.28)
+  );
 }
 
 .dress-card {
@@ -718,7 +771,7 @@ video {
 
 .dress-option p {
   margin-top: 13px;
-  color: #675245;
+  color: #4e3c30;
   font-size: 18px;
   font-style: italic;
   line-height: 1.25;
@@ -742,7 +795,8 @@ video {
   margin: 26px 0 0;
   color: #58473b;
   font-size: 16px;
-  line-height: 1.45;
+
+  line-height: 1.4;
 }
 
 .rsvp-section {
@@ -767,8 +821,9 @@ video {
 .field-label {
   display: block;
   margin-bottom: 7px;
-  color: #735e4c;
-  font-size: 12px;
+  color: #4e3c30;
+  font-size: 18px;
+  font-weight: 500;
 }
 
 .field-input {
@@ -798,8 +853,10 @@ video {
   margin-top: 7px;
   align-items: center;
   gap: 8px;
-  color: #685447;
-  font-size: 13px;
+  color: #4e3c30;
+
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .radio-row input {
@@ -846,15 +903,16 @@ video {
 
 .submit-button {
   width: 100%;
-  min-height: 41px;
+  min-height: 49px;
   border: 0;
   border-radius: 3px;
   cursor: pointer;
   background: #9b6c33;
   color: #fff;
-  font-size: 9px;
+  font-size: 15px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
+  font-weight: 600;
 }
 
 .rsvp-success {
@@ -898,33 +956,42 @@ video {
 }
 
 .footer-eyebrow {
-  color: #9d7c55;
-  font-size: 9px;
-  letter-spacing: 0.25em;
+  color: #4e3c30;
+
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  font-size: 14px;
 }
 
 .footer-section h2 {
-  margin: 19px 0 0;
+  margin: 44px 0 0;
   color: #4e3b30;
-  font-size: 44px;
+  font-size: 46px;
   font-weight: 500;
   line-height: 1;
 }
 
 .footer-date {
+  margin-top: 30px !important;
+
+  color: #b18b55;
+  font-size: 20px;
+
+  display: inline-block;
   margin-top: 18px;
-  color: #9c7548;
-  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #c8a66d88;
+  padding-bottom: 6px;
+  font-weight: 600;
 }
 
 .footer-love {
   margin-top: 28px;
-  color: #735e4e;
-  font-size: 14px;
+  color: #4e3c30;
+  font-size: 15px;
   font-style: italic;
 }
-
 
 @media (max-height: 585px) {
   .intro-frame {

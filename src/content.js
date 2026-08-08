@@ -3,6 +3,10 @@ export const EVENT = {
     ru: "Жаныш & Сайкал",
     kg: "Жаныш & Сайкал",
   },
+  heroEyebrow: {
+    ru: "Мы женимся",
+    kg: "Биз баш кошобуз",
+  },
   heroFirstName: "Zhanysh",
   heroSecondName: "Saikal",
   dateISO: "2026-09-09T17:00:00+06:00",
